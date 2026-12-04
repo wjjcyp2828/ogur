@@ -32,10 +32,10 @@
         ]
     },
     {
-        "name": "To🏖 致元",
+        "name": "To🏖 盒子",
         "list": [
             {
-                "name": "蝴蝶共存tv版",
+                "name": "fongmi-tv版",
                 "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/FongMiTv590v7.apk",
                 "icon": "https://mpimg.cn/view.php/b1f2e8f59149aaf1c26d388e3ff6ac27.png",
                 "version": "590v7TV"
