@@ -210,6 +210,8 @@
         },
         
 
+        
+
                            {
                "key":"奶酪",
                "name":"🧀奶酪┃秒播",
@@ -284,6 +286,8 @@
                   "decrypt":"0"
                   }
                 },
+                
+
                 
 
         
@@ -1115,6 +1119,16 @@
             "playerType": 2,
             "timeout": 10
         },
+        
+                   {
+            "name": "華視界",
+            "type": 0,
+            "url": "./fourth/hsj.txt",
+             "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
+            "logo": "https://epg.112114.xyz/logo/{name}.png",
+            "playerType": 2,
+            "timeout": 10
+        },        
         
         
            {
