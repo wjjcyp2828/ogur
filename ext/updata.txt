@@ -52,10 +52,10 @@
     "name": "To🪂gigi",
     "list": [
       {
-        "name": "fm-mobi",
+        "name": "fongmi-手機版",
         "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/fm593v8mobi.apk",
         "icon": "https://mpimg.cn/view.php/af6bfe59c908b07e8d7e5d14398286f0.png",
-        "version": "590v8m"
+        "version": "593v8m"
       },
       {
         "name": "失效",
