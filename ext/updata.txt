@@ -32,36 +32,36 @@
         ]
     },
     {
-        "name": "To🏖 盒子",
+        "name": "To🏖 louis",
         "list": [
             {
                 "name": "fongmi-tv版",
-                "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/FongMiTv590v7.apk",
+                "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/fm593v7TV.apk",
                 "icon": "https://mpimg.cn/view.php/b1f2e8f59149aaf1c26d388e3ff6ac27.png",
-                "version": "590v7TV"
+                "version": "593v7"
             },
             {
                 "name": "舊檔救援ok516",
                 "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/OkMvTv_v7a516.apk",
                 "icon": "https://mpimg.cn/view.php/b1f2e8f59149aaf1c26d388e3ff6ac27.png",
                 "version": "oktv516v7"
-}
+            }
         ]
     },
   {
-    "name": "🪂本睿測試",
+    "name": "To🪂gigi",
     "list": [
       {
-        "name": "fm-mobi-v7",
-        "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/FomgMi590v7mobi.apk",
-        "icon": "https://mpimg.cn/view.php/af6bfe59c908b07e8d7e5d14398286f0.png",
-        "version": "590v7m"
-      },
-      {
-        "name": "fm-mobi-v8",
-        "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/FongMi590v8mobi.apk",
+        "name": "fm-mobi",
+        "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/fm593v8mobi.apk",
         "icon": "https://mpimg.cn/view.php/af6bfe59c908b07e8d7e5d14398286f0.png",
         "version": "590v8m"
+      },
+      {
+        "name": "失效",
+        "url": "",
+        "icon": "https://mpimg.cn/view.php/af6bfe59c908b07e8d7e5d14398286f0.png",
+        "version": ""
       }
     ]
   },
