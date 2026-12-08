@@ -1,0 +1,7 @@
+{
+  "urls": [
+    { "url": "clan://localhost/ok/ok.json", "name": "OK主線" },
+    { "url": "clan://localhost/fantaiying/fty.json", "name": "飯太硬線" },
+    { "url": "clan://localhost/feimao/fm.json", "name": "肥貓線" }
+  ]
+}
