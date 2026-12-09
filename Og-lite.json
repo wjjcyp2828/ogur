@@ -139,15 +139,7 @@
       "api": "./ext/猎手.py"
     },
     
-                {
-                "key":"Dubk",
-                "name":"🍂┃杜北┃秒播",
-                "jar":"./jar/febspider.jar",
-                "type":3,
-                "api":"csp_Dubk",
-                "searchable":1,
-                "filterable":1
-             },
+ 
              
                      {
             "key": "金牌影视",
