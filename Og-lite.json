@@ -15,7 +15,8 @@
     "changeable": 1,
     "quickSearch": 1,
     "filterable": 1,
-    "playerType": 2
+    "playerType": 2,
+      "indexs": 1
   },
    
   {
