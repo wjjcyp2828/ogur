@@ -252,14 +252,7 @@
     "changeable": 1,
     "ext": "AppV7Fz"
   },
-  {
-    "key": "酷酷",
-    "name": "☀悠悠🔹岁月",
-    "type": 3,
-    "jar": "./lib/jp.png",
-    "api": "./js/drpy2.min.js",
-    "ext": "./js/酷酷.js"
-  },
+
   {
     "name": "☀自建🔹秒播",
     "key": "AppV7Mtq",
