@@ -1,0 +1,126 @@
+[
+
+
+    {
+        "name": "推荐",
+        "list": [
+
+            {
+                "name": "勿點",
+                "url": "https://gh-proxy.com/github.com/lubin776/trigger-download/releases/download/latest/tvboxX4.zip",
+                "icon": "https://mpimg.cn/view.php/b1f2e8f59149aaf1c26d388e3ff6ac27.png",
+                "version": "10.06"
+            },
+            {
+                "name": "勿點",
+                "url": "https://mpimg.cn/down.php/c4c457c46847ace59463abbc0dc5e2a4.zip",
+                "icon": "https://mpimg.cn/view.php/b1f2e8f59149aaf1c26d388e3ff6ac27.png",
+                "version": "10.06"
+            },
+      {
+        "name": "勿點",
+        "url": "https://mpimg.cn/down.php/da40db8c8399891dae0bdc9c5f50e509.apk",
+        "icon": "https://mpimg.cn/view.php/af6bfe59c908b07e8d7e5d14398286f0.png",
+        "version": "白盒x4_32"
+      },
+      {
+        "name": "勿點",
+        "url": "https://mpimg.cn/down.php/268a37f4f6d13474343398410e1faa10.apk",
+        "icon": "https://mpimg.cn/view.php/af6bfe59c908b07e8d7e5d14398286f0.png",
+        "version": "白盒x4_64"
+      }
+        ]
+    },
+    {
+        "name": "To🏖 louis",
+        "list": [
+            {
+                "name": "蝴蝶tv不完整版",
+                "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/蝴蝶影視tv版.apk",
+                "icon": "https://mpimg.cn/view.php/b1f2e8f59149aaf1c26d388e3ff6ac27.png",
+                "version": "516v7tv"
+            },
+            {
+                "name": "舊檔救援ok516",
+                "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/OkMvTv_v7a516.apk",
+                "icon": "https://mpimg.cn/view.php/b1f2e8f59149aaf1c26d388e3ff6ac27.png",
+                "version": "oktv516v7"
+            }
+        ]
+    },
+  {
+    "name": "To🪂gigi",
+    "list": [
+      {
+        "name": "蝴蝶mobi不完整版",
+        "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/蝴蝶影視v8mobi.apk",
+        "icon": "https://mpimg.cn/view.php/af6bfe59c908b07e8d7e5d14398286f0.png",
+        "version": "516v8m"
+      },
+      {
+        "name": "失效",
+        "url": "",
+        "icon": "https://mpimg.cn/view.php/af6bfe59c908b07e8d7e5d14398286f0.png",
+        "version": ""
+      }
+    ]
+  },
+  {
+    "name": "失效",
+    "list": [
+      {
+        "name": "下载地址一",
+        "url": "https://mpimg.cn/down.php/0181c5c501b376b22258f30c94cda256.apk",
+        "icon": "https://0.wudaozhe.net/5/lib/jueson.jpg",
+        "version": "1.0.4"
+      },
+      {
+        "name": "下载地址二",
+                "url": "https://gh-proxy.com/https://github.com/lubin776/trigger-download/releases/download/latest/jiekoudaquan1.0.4.apk",
+        "icon": "https://0.wudaozhe.net/5/lib/jueson.jpg",
+        "version": "1.0.4"
+      }
+    ]
+  },
+  {
+    "name": "失效",
+    "list": [
+            {
+        "name": "白盒",
+        "url": "https://gh-proxy.com/https://github.com/q215613905/TVBoxOSCRelease/releases/download/20260902-1101/TVBox_q215613905_20260902-1101-python.apk",
+        "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/lubin776/0/refs/heads/main/tvbox/x/白盒.png",
+        "version": "1101+py"
+      },
+      {
+        "name": "白盒",
+        "url": "https://gh-proxy.com/https://github.com/q215613905/TVBoxOSCRelease/releases/download/20260902-1101/TVBox_q215613905_20260902-1101-java.apk",
+        "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/lubin776/0/refs/heads/main/tvbox/x/白盒.png",
+        "version": "1101+java"
+      },
+      {
+        "name": "白盒",
+        "url": "https://gh-proxy.com/github.com/q215613905/TVBoxOSCRelease/releases/download/20260902-1101/TVBox_q215613905_20260902-1101-python64.apk",
+        "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/lubin776/0/refs/heads/main/tvbox/x/白盒.png",
+        "version": "1101-py64"
+      },
+      {
+        "name": "白盒",
+        "url": "https://gh-proxy.com/github.com/q215613905/TVBoxOSCRelease/releases/download/20260902-1101/TVBox_q215613905_20260902-1101-python32.apk",
+        "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/lubin776/0/refs/heads/main/tvbox/x/白盒.png",
+        "version": "1101-py32"
+      },
+      {
+        "name": "白盒",
+        "url": "https://gh-proxy.com/github.com/q215613905/TVBoxOSCRelease/releases/download/20260902-1101/TVBox_q215613905_20260902-1101-java64.apk",
+        "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/lubin776/0/refs/heads/main/tvbox/x/白盒.png",
+        "version": "1101-java64"
+      },
+      {
+        "name": "白盒",
+        "url": "https://gh-proxy.com/github.com/q215613905/TVBoxOSCRelease/releases/download/20260902-1101/TVBox_q215613905_20260902-1101-java32.apk",
+        "icon": "https://gh-proxy.com/https://raw.githubusercontent.com/lubin776/0/refs/heads/main/tvbox/x/白盒.png",
+        "version": "1101-java32"
+      }
+    ]
+  }
+]
