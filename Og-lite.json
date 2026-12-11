@@ -17,6 +17,17 @@
      "indexs": 1
   },
    
+   
+               {
+            "key": "globaltrack",
+            "name": "Ⓜ️全球丨影视榜单",
+            "type": 3,
+             "jar": "./jar/lmw.jar",
+            "api": "csp_GlobalTrack",
+            "indexs": 1,
+            "searchable": 0
+        },
+   
   {
     "key": "南瓜JS",
     "name": "☀南瓜🔹秒播",
