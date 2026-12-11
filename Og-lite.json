@@ -6,17 +6,15 @@
     "sites": 
    [
    
-     {
-    "key": "js_豆瓣cat",
-    "name": "豆瓣catʲˢ ",
-    "type": 3,
-    "api": "./js/豆瓣cat.js",
-    "searchable": 1,
-    "changeable": 1,
-    "quickSearch": 1,
-    "filterable": 1,
-    "playerType": 2,
-      "indexs": 1
+  {
+   "key": "py_douban",
+   "name": "豆瓣[py]",
+   "type": 3,
+   "api": "./py/douban.py",
+   "changeable": 0,
+   "searchable": 0,
+   "filterable": 0,
+     "indexs": 1
   },
    
   {
@@ -300,6 +298,251 @@
    },
    "filterable": 1
   },
+  
+  
+  
+  {
+    "key": "量子",
+    "name": "星星🌟┃秒播⒓",
+    "type": 1,
+    "api": "http://cj.lziapi.com/api.php/provide/vod/",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 0,
+    "playurl": "json:https://lziplayer.com/?url=",
+    "categories": [
+      "国产剧",
+      "国产动漫",
+      "泰国剧",
+      "台湾剧",
+      "香港剧",
+      "欧美剧",
+      "韩国剧",
+      "日本剧",
+      "动漫",
+      "体育",
+      "剧情片",
+      "动作片",
+      "爱情片",
+      "喜剧片"
+    ]
+  },
+  
+          {
+            "key": "py_五大聚合库",
+            "name": "📱聚合库ᵖʸ｜APP",
+            "type": 3,
+            "api": "./py/五大平台.py",
+            "searchable": 1,
+            "changeable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "playerType": 2
+        },
+        
+                {
+            "key": "电影天堂",
+            "name": "🧞无广┃[采集]",
+            "type": 1,
+            "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/json/?ac=list",
+            "searchable": 1,
+            "quickSearch": 0,
+            "filterable": 0,
+            "changeable": 0,
+            "playUrl": "",
+            "categories": [
+                "短剧",
+                "动作片",
+                "喜剧片",
+                "爱情片",
+                "科幻片",
+                "恐怖片",
+                "剧情片",
+                "战争片",
+                "国产剧",
+                "香港剧",
+                "韩国剧",
+                "欧美剧",
+                "记录片",
+                "台湾剧",
+                "日本剧",
+                "海外剧",
+                "泰国剧",
+                "大陆综艺",
+                "港台综艺",
+                "日韩综艺",
+                "欧美综艺",
+                "国产动漫",
+                "日韩动漫",
+                "欧美动漫",
+                "港台动漫",
+                "动画片"
+            ]
+        },
+        
+                {
+            "key": "韩剧看看",
+            "name": "🇰🇷韩剧┃[XBPQ]",
+            "type": 3,
+            "api": "csp_XBPQ",
+            "ext": "./json/韩剧看看.json",
+            "jar": "./jar/夸克短剧.jar"
+        },
+        
+         {
+   "key": "py_pufferfish",
+   "name": "河豚[py]",
+   "type": 3,
+   "api": "./py/pufferfish.py"
+  },
+  
+  
+  {
+    "key": "雪狐",
+    "name": "雪狐影视",
+    "type": 3,
+    "api": "csp_XBPQ",
+    "jar": "./jar/XBPQ.jar",
+    "searchable": 1,
+    "quickSearch": 1,
+    "ext": {
+      "首页": "0",
+      "分类": "电影$movie#电视剧$tv#综艺$variety#动漫$anime",
+      "二次截取": "col-3\">&&loadmore||&&",
+      "数组": "j:data||<a&&</a>",
+      "标题": "j:name||alt=\"&&\"",
+      "图片": "j:image||data-src=\"&&\"",
+      "链接": "href=\"&&\"||https://www.soushitv.com/tv/detail/id/✚j:id✚.html",
+      "副标题": "episode\">&&<||j:douban_score",
+      "影片地区": "ys-player-meta-chip\">&&<[含序号:2]",
+      "影片年代": "ys-player-meta-chip\">&&<",
+      "影片状态": "ys-player-meta-chip\">&&<[含序号:3]",
+      "导演": "导演</span>&&</div>",
+      "演员": "主演</span>&&</div>",
+      "分类url": "https://www.soushitv.com/{cateId}/list/year/{year}/page/{catePg}.html;;aAv✚",
+      "简介": "简介</span>&&</div>",
+      "线路标题": "雪狐在线",
+      "播放数组": "grid>&&</div>||id=\"mobile-player\"&&data-poster",
+      "播放列表": "<a&&/a>||data-url=&&",
+      "播放标题": ">&&<||全集",
+      "播放链接": "href=\"&&\"||\"&&\"",
+      "跳转播放链接": "data-url=\"&&\"",
+      "搜索模式": "1",
+      "搜索url": "/search/index?keyword={wd}&page={pg}"
+    }
+  },
+  {
+    "key": "茉莉",
+    "name": "茉莉 • APP",
+    "type": 3,
+    "jar": "./jar/sinfuspider.jar",
+    "api": "csp_AppGet",
+    "searchable": 1,
+    "changeable": 1,
+    "ext": {
+      "site": "./lib/9.txt",
+      "dataKey": "88689667dce61725",
+      "dataIv": "88689667dce61725"
+    }
+  },
+  {
+    "key": "初见影视.py",
+    "name": "初见影视.py",
+    "type": 3,
+    "api": "./py/apiv181初见影视.py"
+  },
+  {
+    "key": "王子",
+    "name": "王子 • APP",
+    "type": 3,
+    "jar": "./jar/sinfuspider.jar",
+    "api": "csp_AppGet",
+    "searchable": 1,
+    "changeable": 1,
+    "ext": {
+      "url": "https://app.95112475.xyz",
+      "dataKey": "5a9w6x58dsq6z3a6",
+      "dataIv": "5a9w6x58dsq6z3a6"
+    }
+  },
+  {
+    "key": "咕噜1080p.py",
+    "name": "咕噜1080",
+    "type": 3,
+    "api": "./py/apiv139咕噜1080p.py"
+  },
+
+
+  {
+    "key": "干饭",
+    "name": "🍚┃干饭┃APP",
+    "type": 3,
+    "jar":"./jar/femouspider.jar",
+    "api": "csp_AppDrama2",
+    "ext": {
+      "appName": "小苹果",
+      "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
+      "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
+      "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+      "pkg": "com.juechufsh.android.xpg1",
+      "host": "",
+      "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
+      "version": "1.0.0.3",
+      "decrypt": "0"
+    }
+  },
+  {
+    "key": "再来",
+    "name": "✌️┃再来┃APP",
+    "type": 3,
+        "jar":"./jar/femouspider.jar",
+    "api": "csp_AppDrama2",
+    "ext": {
+      "appName": "电影天堂",
+      "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
+      "dataKey": "D2KREWRIBVNAUJJYEDL4VFHOY2Q0PQ==",
+      "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+      "pkg": "com.dytiantang.one",
+      "host": "",
+      "site": "https://dyttandroid04-1372779881.cos.ap-shanghai.myqcloud.com/app_dyttandroid.txt",
+      "version": "3.0.0.7",
+      "decrypt": "0"
+    }
+  },
+  {
+    "key": "蔬菜",
+    "name": "🫛┃蔬菜┃APP",
+    "type": 3,
+        "jar":"./jar/femouspider.jar",
+    "api": "csp_AppGet",
+    "ext": "https://allinadmin.oss-cn-hangzhou.aliyuncs.com/bk/9.txt|88689667dce61725"
+  },
+  {
+    "key": "韩圈",
+    "name": "⭕┃韩圈 ┃APP",
+    "type": 3,
+        "jar":"./jar/femouspider.jar",
+    "api": "csp_Hxq"
+  },
+  {
+    "key": "行动",
+    "name": "😌┃行动┃APP",
+    "type": 3,
+        "jar":"./jar/femouspider.jar",
+    "api": "csp_AppDrama2",
+    "ext": {
+      "appName": "华谊",
+      "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCr8SzZhjYy+rsya1K09t8d2K50pWFoBkgUqMpKOiW+3IEVKd4eTdvg9RSOjQ82kypL6R9BnsmrS1V8s4PVDwjQbUtYhTPPC9Hz16qY7rpD6m0d2vr09/UpWQ5uOy9PR0QTrsioveZ+DIe9jc3C+zBCu/kZSY/R8stwJoiitki3gwIDAQAB",
+      "dataKey": "V04XQZNYRWN6T0JODZFIAG5CTZB3PT0=",
+      "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+      "pkg": "com.lxf.sncgtzxyx",
+      "host": "",
+      "site": "https://1851089669.cdn.123clouddisk.com/1851089669/44107727",
+      "version": "6.0.0.1",
+      "decrypt": "1"
+    }
+  },
+
   
       {
       "key": "本地包",
