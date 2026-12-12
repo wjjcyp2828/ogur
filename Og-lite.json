@@ -6,9 +6,26 @@
     "sites": 
    [
    
+             {
+               "key":"Douban",
+               "name":"🎏摸魚┆片单┆精选",
+               "type":3,
+               "jar":"./jar/mofishspider.jar",
+               "api":"csp_PianDan",
+               "searchable":1,
+               "indexs":1,
+               "quickSearch":1,
+               "filterable":1,
+                "indexs": 1,               
+               "ext":{"home":{"douban":"https://tc-new.z.wiki/autoupload/k2fxc/20260918/r68R/douban.json",
+                  "tmdb":"https://tc-new.z.wiki/autoupload/k2fxc/20260918/yAKC/tmdb.json"
+                      }
+                   }
+            },
+   
     {
       "key": "豆瓣2",
-      "name": "🍜豆瓣豆瓣",
+      "name": "🍜豆瓣豆瓣 找片！",
       "type": 3,
         "jar": "./jar/6f1e49c30e53b2af23c1598713e5e808.jpg;md5;367b30616fb382b237c4b9105e41d5f2",
       "api": "csp_Douban",
@@ -352,7 +369,7 @@
         },
         
                 {
-            "key": "电影天堂",
+            "key": "电影採集",
             "name": "🧞无广┃[采集]",
             "type": 1,
             "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/json/?ac=list",
@@ -721,6 +738,36 @@
     "api": "./api/drpy2.min.js",
     "ext": "./js/优优.js"
   },
+  
+  
+  {
+    "key": "Libvio",
+    "name": "📺┆立播┆4K",
+    "type": 3,
+    "jar":"./jar/mofishspider.jar",
+    "api": "csp_Libvio",
+    "searchable": 1,
+    "changeable": 1,
+    "ext": {
+      "site": [
+        "https://libviofabu.com",
+        "https://libvio.app",
+        "https://libfabu.com",
+        "https://libviogroup.github.io"
+      ]
+    }
+  },
+  
+  {
+    "key": "fishhxq",
+    "name": "💃┆韩圈┆影视",
+    "type": 3,
+    "jar":"./jar/mofishspider.jar",
+    "api": "csp_FishHxq",
+    "searchable": 1,
+    "ext": "AfEuiKVYhFJoZfX14qKZ6B/GuVuuG1J+2u0TrTgQMlT+T6fw+zkIdP0NTr6BT3Oa5aQs8EIbxPwjpG7UH/U75WM="
+  },
+
 
 
 
