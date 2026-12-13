@@ -6,7 +6,28 @@
     "sites": 
    [
    
-
+           {
+            "key": "cat_豆瓣",
+            "name": "📱豆瓣ᶜᵃᵗ｜推荐",
+            "type": 3,
+            "api": "./js/豆瓣.js",
+            "style": {
+                "type": "rect",
+                "ratio": 1
+            },
+            "changeable": 1,
+               "indexs": 1
+        },
+        
+                    {
+            "key": "globaltrack",
+            "name": "Ⓜ️全球丨影视榜单",
+            "type": 3,
+             "jar": "./jar/lmw.jar",
+            "api": "csp_GlobalTrack",
+            "indexs": 1,
+            "searchable": 0
+        },
    
   {
     "key": "南瓜JS",
