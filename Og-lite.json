@@ -6,18 +6,17 @@
     "sites": 
    [
    
-           {
-            "key": "cat_豆瓣",
-            "name": "📱豆瓣ᶜᵃᵗ｜推荐",
-            "type": 3,
-            "api": "./js/豆瓣.js",
-            "style": {
-                "type": "rect",
-                "ratio": 1
-            },
-            "changeable": 1,
+   
+              {
+               "key":"豆瓣",
+               "name":"豆瓣 • 首页",
+               "type":3,
+               "jar":"./jar/ssspider.jar",
+               "api":"csp_Douban",
+               "searchable":0,
                "indexs": 1
-        },
+            },
+
         
                     {
             "key": "globaltrack",
@@ -28,6 +27,19 @@
             "indexs": 1,
             "searchable": 0
         },
+        
+                   {
+               "key":"厂长",
+               "name":"厂长┃不卡",
+               "type":3,
+               "jar":"./jar/tnsspider.jar",
+               "api":"csp_NewCzGuard",
+               "timeout":10,
+               "searchable":1,
+               "changeable":1,
+               "quickSearch":1,
+                           "indexs": 1
+             },
    
   {
     "key": "南瓜JS",
