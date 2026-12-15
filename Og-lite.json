@@ -28,6 +28,8 @@
             "searchable": 0
         },
         
+
+        
                    {
                "key":"厂长",
                "name":"厂长┃不卡",
@@ -40,6 +42,9 @@
                "quickSearch":1,
                            "indexs": 1
              },
+             
+
+
    
   {
     "key": "南瓜JS",
@@ -763,6 +768,219 @@
     "searchable": 1,
     "ext": "AfEuiKVYhFJoZfX14qKZ6B/GuVuuG1J+2u0TrTgQMlT+T6fw+zkIdP0NTr6BT3Oa5aQs8EIbxPwjpG7UH/U75WM="
   },
+  
+                   {
+      "key": "蝴蝶_北斗影院",
+      "name": "🦋[影視]北斗影院",
+      "type": 3,
+      "api": "./btpy/北斗影院.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_最大资源",
+      "name": "🦋[影視]最大资源",
+      "type": 3,
+      "api": "./btpy/最大资源.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_360资源",
+      "name": "🦋[影視]360资源",
+      "type": 3,
+      "api": "./btpy/360资源.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_樱花资源",
+      "name": "🦋[影視]樱花资源",
+      "type": 3,
+      "api": "./btpy/樱花资源.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_非凡资源",
+      "name": "🦋[影視]非凡资源",
+      "type": 3,
+      "api": "./btpy/非凡资源.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_4K-AV",
+      "name": "🦋[影視]4K-AV",
+      "type": 3,
+      "api": "./btpy/4K-AV.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_独播库",
+      "name": "🦋[影視]独播库",
+      "type": 3,
+      "api": "./btpy/独播库.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_找剧AI",
+      "name": "🦋[影視]找剧AI",
+      "type": 3,
+      "api": "./btpy/找剧AI.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_搜剧AI",
+      "name": "🦋[影視]搜剧AI",
+      "type": 3,
+      "api": "./btpy/搜剧AI.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_暴风资源18",
+      "name": "🦋[影視]暴风资源18",
+      "type": 3,
+      "api": "./btpy/暴风资源18.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    
+        {
+      "key": "蝴蝶_大师兄影视",
+      "name": "🦋[影視]大师兄影视",
+      "type": 3,
+      "api": "./btpy/大师兄影视.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_大米星球",
+      "name": "🦋[影視]大米星球",
+      "type": 3,
+      "api": "./btpy/大米星球.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_毒舌影视",
+      "name": "🦋[影視]毒舌影视",
+      "type": 3,
+      "api": "./btpy/毒舌影视.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_LibVIO",
+      "name": "🦋[影視]LibVIO",
+      "type": 3,
+      "api": "./btpy/LibVIO.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_TVB云播",
+      "name": "🦋[影視]TVB云播",
+      "type": 3,
+      "api": "./btpy/TVB云播.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+
 
 
 
