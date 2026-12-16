@@ -980,6 +980,50 @@
         "token": ""
       }
     },
+    
+      {
+    "key": "蝴蝶_华视影院",
+    "name": "🦋[影視]华视影院",
+    "type": 3,
+    "api": "./btpy/华视影院.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "https://www.lwdys.com",
+      "token": ""
+    }
+  },
+  {
+    "key": "蝴蝶_猫又影视",
+    "name": "🦋[影視]猫又影视",
+    "type": 3,
+    "api": "./btpy/猫又影视.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "https://www.imaoyou.net",
+      "token": ""
+    }
+  },
+  {
+    "key": "蝴蝶_韩小圈",
+    "name": "🦋[影視]韩小圈",
+    "type": 3,
+    "api": "./btpy/韩小圈.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 0,
+    "changeable": 1,
+    "ext": {
+      "host": "https://www.jennyhow.com",
+      "token": ""
+    }
+  },
+
 
 
 
@@ -1028,6 +1072,36 @@
             "playerType": 2,
             "timeout": 10
         },
+        
+                  {
+            "name": "華視界1",
+            "type": 0,
+            "url": "https://tvbox.catvod.com/hsj1/huashijie-line1.m3u?exp=1828776482&sig=c096ad8e9f330cf8566ce84e5d51554ab3265a50ff17c3203e66208c81673dda",
+             "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
+            "logo": "https://epg.112114.xyz/logo/{name}.png",
+            "playerType": 2,
+            "timeout": 10
+        }, 
+
+                  {
+            "name": "華視界2",
+            "type": 0,
+            "url": "https://tvbox.catvod.com/hsj2/huashijie-line2.m3u?exp=1828776496&sig=bec917023205b7397e03da552f6b006ed063b7634def2b6a3569d9e899180c96",
+             "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
+            "logo": "https://epg.112114.xyz/logo/{name}.png",
+            "playerType": 2,
+            "timeout": 10
+        }, 
+
+                  {
+            "name": "超級直播",
+            "type": 0,
+            "url": "https://tvbox.catvod.com/aliiptv/aliiptv-overseas.m3u?h=8ede8fe919884cce0d87d7a5320ccbd9&e=1828875554",
+             "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
+            "logo": "https://epg.112114.xyz/logo/{name}.png",
+            "playerType": 2,
+            "timeout": 10
+        },             
 
         
                                    {
