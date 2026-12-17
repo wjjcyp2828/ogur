@@ -60,6 +60,105 @@
       }
     },
 
+    {
+      "key": "蝴蝶_好色TV",
+      "name": "🦋[影視]好色TV",
+      "type": 3,
+      "api": "./btpy18/好色tv18.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_肉视频",
+      "name": "🦋[影視]肉视频",
+      "type": 3,
+      "api": "./btpy18/肉视频18.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_花都影视",
+      "name": "🦋[影視]花都影视",
+      "type": 3,
+      "api": "./btpy18/花都影视18.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_疯猫AV",
+      "name": "🦋[影視]疯猫AV",
+      "type": 3,
+      "api": "./btpy18/疯猫AV18.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_浮生影院",
+      "name": "🦋[影視]浮生影院",
+      "type": 3,
+      "api": "./btpy18/浮生影院18.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_黄色仓库",
+      "name": "🦋[影視]黄色仓库",
+      "type": 3,
+      "api": "./btpy18/黄色仓库18.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "蝴蝶_暗夜蜜桃",
+      "name": "🦋[影視]暗夜蜜桃",
+      "type": 3,
+      "api": "./btpy18/暗夜蜜桃18.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "host": "",
+        "token": ""
+      }
+    },
+
 
 
   
