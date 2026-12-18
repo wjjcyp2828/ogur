@@ -7,15 +7,16 @@
    [
    
    
-              {
-               "key":"豆瓣",
-               "name":"豆瓣 • 首页",
-               "type":3,
-               "jar":"./jar/ssspider.jar",
-               "api":"csp_Douban",
-               "searchable":0,
-               "indexs": 1
-            },
+    {
+      "key": "星_豆瓣",
+      "name": "⭐️豆瓣",
+      "type": 3,
+      "jar": "./jar/xx.jar",
+      "api": "csp_Douban",
+      "searchable": 0,
+      "changeable":1,
+       "indexs": 1
+    },
 
         
                     {
