@@ -7,6 +7,21 @@
    [
    
    
+     {
+    "key": "蝴蝶_YouTube",
+    "name": "🦋[影視]YouTube",
+    "type": 3,
+    "api": "./btpy/YouTube.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+   
     {
       "key": "星_豆瓣",
       "name": "⭐️豆瓣",
@@ -419,26 +434,6 @@
       "token": ""
     }
   },
-  {
-    "key": "蝴蝶_YouTube",
-    "name": "🦋[影視]YouTube",
-    "type": 3,
-    "api": "./btpy/YouTube.py",
-    "searchable": 1,
-    "quickSearch": 1,
-    "filterable": 1,
-    "changeable": 1,
-    "ext": {
-      "host": "",
-      "token": ""
-    }
-  },
-
-
-
-
-
-
 
 
 
