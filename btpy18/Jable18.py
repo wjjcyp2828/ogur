@@ -1,34 +1,48 @@
-# -*- coding: utf-8 -*-
-# Jable 标准版爬虫 (适配 FongMi / OK影视 标准版)
-import sys
+# Jable 標準版爬虫（requests.Session()）
+import gzip
 import html as html_lib
 import json
 import re
 import time
 import urllib.parse
+import zlib
 from urllib.parse import quote, unquote, urljoin, urlsplit
 import requests
-import urllib3
 
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
-sys.path.append('..')
-try:
-    from base.spider import Spider as BaseSpider
-except Exception:
-    class BaseSpider(object):
-        pass
+from base.spider import Spider
 
 BRAND_ACTOR = "🦋 TG群: @tvshare23"
 BRAND_DIRECTOR = "🦋 蝴蝶影视"
 PLAY_FROM = "蝴蝶专线"
 
 
+class WafBlockedError(RuntimeError):
+    pass
+
+
+class _WafSignal(RuntimeError):
+    pass
+
+
+def _header(headers, name):
+    if not isinstance(headers, dict):
+        return ""
+    wanted = str(name).lower()
+    for key, value in headers.items():
+        if str(key).lower() == wanted:
+            if isinstance(value, list):
+                return str(value[0]) if value else ""
+            return str(value or "")
+    return ""
+
+
 def _sanitize_synopsis(text):
     lines = []
     for line in str(text or "").splitlines():
         value = line.strip()
-        if not value or "导演" in value or "已为您解析汇聚" in value:
+        if not value:
+            continue
+        if "导演" in value or "已为您解析汇聚" in value:
             continue
         if re.fullmatch(r"(?:共\s*)?\d+\s*(?:集|P|张图片|话)", value):
             continue
@@ -36,7 +50,13 @@ def _sanitize_synopsis(text):
     return "\n".join(lines)
 
 
-class Spider(BaseSpider):
+class Spider(Spider):
+    name = "Jable直播放"
+    host = "https://jable01.net"
+    backend_parse = False
+    category_mode = False
+    categoryMode = False
+
     DEFAULT_HOSTS = (
         "https://jable01.net",
         "https://jable666.net",
@@ -46,6 +66,8 @@ class Spider(BaseSpider):
     )
 
     PLAY_PREFIX = "jable-play:"
+    ERROR_PREFIX = "jable-error:"
+    CATEGORY_ERROR_PREFIX = "jable-category-error:"
     DEFAULT_PIC = "https://jable.sbs/favicon.ico"
     COOKIE_GATE = "x-index-auth=authed"
 
@@ -73,21 +95,24 @@ class Spider(BaseSpider):
         ("最多观看", "video_viewed"),
         ("最高收藏", "most_favourited"),
     )
-    SORT_VALUES = frozenset(v for _, v in SORTS)
+    SORT_VALUES = frozenset(value for _, value in SORTS)
 
+    BLOCKED_HOSTS = frozenset({
+        "go.mayzaent.com", "go.mnaspm.com", "a.labadena.com", "ads.adxadserv.com",
+        "static.adxadserv.com", "cdn.tapioni.com", "cdn2.tapioni.com", "t.fluxtrck.site",
+        "s.zline0.com", "imasdk.googleapis.com", "www.googletagmanager.com", "a.magsrv.com",
+        "syndication.exosrv.com", "go.stripchat.cam", "141jj.com", "theporndude.com",
+        "fuu78.com", "fuu79.com",
+    })
+    ASSET_HOSTS = frozenset({"assets.jable.tv", "assets-cdn.jable.tv"})
+    IMAGE_HOST_SUFFIXES = (".piccdn2.cfd", ".vcwinford.cc")
     CHALLENGE_MARKERS = (
-        "just a moment",
-        "/cdn-cgi/challenge-platform",
-        "_cf_chl_opt",
-        "cf-turnstile",
-        "attention required",
+        "just a moment", "/cdn-cgi/challenge-platform", "_cf_chl_opt",
+        "cf-turnstile", "turnstile", "attention required",
     )
     CONTENT_MARKERS = (
-        'class="video-img-box',
-        "class='video-img-box",
-        "var hlsurl",
-        'id="player"',
-        "list_videos_common_videos_list",
+        'class="video-img-box', "class='video-img-box",
+        "var hlsurl", 'id="player"', "list_videos_common_videos_list",
     )
 
     VIDEO_LINK_RE = re.compile(r"/(?:s0/)?videos/([^/?#]+)/?", re.I)
@@ -98,33 +123,62 @@ class Spider(BaseSpider):
     CODE_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,79}$", re.I)
     VIDEO_URL_RE = re.compile(r"\.m3u8(?:$|[?#])", re.I)
 
-    def getName(self):
-        return "Jable"
-
-    def init(self, extend=""):
-        self.host = "https://jable01.net"
+    def __init__(self):
+        super(Spider, self).__init__()
+        self.session = requests.Session()
+        self.timeout = 5
+        self.manifest_timeout = 8
+        self.cache_ttl = 30
+        self.verify_tls = True
+        self.trust_env = True
+        self.proxy = ""
         self.token = ""
-        self.timeout = 8
         self.fallback_hosts = list(self.DEFAULT_HOSTS)
         self._active_host = self.host
+        self.expose_stable_line = True
+        self.diagnostic_card = False
+        self._cache = {}
         self.user_agent = (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
         )
-        self.session = requests.Session()
 
+    def init(self, extend=""):
         config = self._parse_config(extend)
-        configured_host = str(config.get("host") or config.get("url") or "").strip().rstrip("/")
+        configured_host = str(config.get("host") or self.host).strip().rstrip("/")
         if configured_host.startswith(("http://", "https://")):
             self.host = configured_host
         self.token = str(config.get("token") or "").strip()
+        if "fallback_hosts" in config:
+            self.fallback_hosts = self._parse_hosts(config.get("fallback_hosts"))
+        else:
+            self.fallback_hosts = list(self.DEFAULT_HOSTS)
         self._active_host = self.host
+        self.timeout = self._bounded_int(config.get("timeout"), self.timeout, 5, 8)
+        self.manifest_timeout = self._bounded_int(config.get("manifest_timeout"), self.manifest_timeout, 3, 8)
+        self.cache_ttl = self._bounded_int(config.get("cache_ttl"), self.cache_ttl, 0, 300)
+        self.verify_tls = self._bool_value(config.get("verify_tls"), self.verify_tls)
+        self.trust_env = self._bool_value(config.get("trust_env"), self.trust_env)
+        self.expose_stable_line = self._bool_value(config.get("expose_stable_line"), self.expose_stable_line)
+        self.diagnostic_card = self._bool_value(config.get("diagnostic_card"), self.diagnostic_card)
+        self.proxy = str(config.get("proxy") or "").strip()
+        configured_ua = str(config.get("user_agent") or "").strip()
+        if configured_ua:
+            self.user_agent = configured_ua
+        self.session.verify = self.verify_tls
+        self.session.trust_env = self.trust_env
+        if self.proxy:
+            self.session.proxies.update({"http": self.proxy, "https": self.proxy})
+        return None
 
     def destroy(self):
+        self._cache.clear()
         try:
             self.session.close()
         except Exception:
             pass
+        return None
 
     def isVideoFormat(self, url):
         return bool(self.VIDEO_URL_RE.search(str(url or "")))
@@ -132,48 +186,51 @@ class Spider(BaseSpider):
     def manualVideoCheck(self):
         return False
 
-    def localProxy(self, param):
-        return [404, "text/plain", b""]
+    def proxy(self, params):
+        return [404, "text/plain; charset=utf-8", b"not found", {}]
 
     def homeContent(self, filter):
-        classes = [{"type_id": tid, "type_name": tname} for tid, tname, _ in self.CATEGORY_SPECS]
+        classes = [{"type_id": type_id, "type_name": type_name} for type_id, type_name, _ in self.CATEGORY_SPECS]
         result = {"class": classes}
         if filter:
             filters = {}
             sort_values = [{"n": label, "v": value} for label, value in self.SORTS]
-            for tid, _, _ in self.CATEGORY_SPECS:
-                if tid not in self.GLOBAL_CATEGORY_IDS:
-                    filters[tid] = [{"key": "sort", "name": "排序", "init": "", "value": sort_values}]
+            for type_id, _, _ in self.CATEGORY_SPECS:
+                if type_id in self.GLOBAL_CATEGORY_IDS:
+                    continue
+                filters[type_id] = [{"key": "sort", "name": "排序", "init": "", "value": sort_values}]
             result["filters"] = filters
         return result
 
     def homeVideoContent(self):
-        res = self.categoryContent("latest-updates", "1", False, {})
-        return {"list": res.get("list", [])}
+        result = self.categoryContent("latest-updates", "1", False, {})
+        return {"list": result.get("list", []), "msg": result.get("msg", "")}
 
     def categoryContent(self, tid, pg, filter, extend):
-        page = max(1, int(pg)) if str(pg).isdigit() else 1
-        spec = next((s for s in self.CATEGORY_SPECS if s[0] == str(tid or "").strip()), None)
+        page = self._page_number(pg)
+        spec = self._category_spec(tid)
         if spec is None:
-            return {"list": [], "page": page, "pagecount": 1, "limit": 20, "total": 0}
+            return self._empty_page(page, "未知分类")
         type_id, _, base_path = spec
-        path = base_path if page <= 1 else (base_path.rstrip("/") + "/%d/" % page)
+        path = self._paged_path(base_path, page)
         if type_id not in self.GLOBAL_CATEGORY_IDS:
-            data = self._parse_config(extend)
-            sort_val = str(data.get("sort") or data.get("sort_by") or "").strip()
-            if sort_val in self.SORT_VALUES:
-                path += "?sort_by=" + quote(sort_val, safe="")
+            sort_value = self._selected_sort(extend)
+            if sort_value:
+                path += "?sort_by=" + quote(sort_value, safe="")
         try:
             source, page_url = self._request_text(path)
-            return self._parse_list_page(source, page, page_url)
-        except Exception:
-            return {"list": [], "page": page, "pagecount": 1, "limit": 20, "total": 0}
+            result = self._parse_list_page(source, page, page_url)
+            if self.diagnostic_card and not result.get("list"):
+                return self._category_failure(page, "selector_mismatch: HTTP 页面未匹配到视频卡片")
+            return result
+        except Exception as exc:
+            return self._category_failure(page, "分类读取失败: %s" % exc)
 
     def searchContent(self, key, quick, pg="1"):
         keyword = self._clean_text(key)
-        page = max(1, int(pg)) if str(pg).isdigit() else 1
+        page = self._page_number(pg)
         if not keyword:
-            return {"list": [], "page": page, "pagecount": 1, "limit": 20, "total": 0}
+            return self._empty_page(page)
         segment = quote(re.sub(r"[\\/\s]+", "-", keyword).strip("-").lower(), safe="-._~")
         path = "/search/%s/" % segment
         if page > 1:
@@ -181,119 +238,245 @@ class Spider(BaseSpider):
         try:
             source, page_url = self._request_text(path)
             return self._parse_list_page(source, page, page_url)
-        except Exception:
-            return {"list": [], "page": page, "pagecount": 1, "limit": 20, "total": 0}
+        except Exception as exc:
+            return self._empty_page(page, "搜索失败: %s" % exc)
 
     def _detail(self, raw_id):
+        if str(raw_id or "").startswith(self.CATEGORY_ERROR_PREFIX):
+            message = unquote(str(raw_id)[len(self.CATEGORY_ERROR_PREFIX):])
+            return {"list": [], "msg": message or "分类诊断"}
         code = self._normalize_code(raw_id)
         if not code:
-            return {"list": []}
-        try:
-            source, page_url = self._request_text("/videos/%s/" % code)
-            vod, _ = self._parse_detail_page(source, code, page_url)
-            return {"list": [vod]}
-        except Exception:
-            return {"list": []}
+            return {"list": [], "msg": "未找到该影片"}
+        last_error = None
+        for attempt in range(2):
+            try:
+                source, page_url = self._request_text(self._detail_path(code))
+                vod, _ = self._parse_detail_page(source, code, page_url)
+                return {"list": [vod]}
+            except Exception as exc:
+                last_error = exc
+                if attempt == 0:
+                    time.sleep(0.25)
+                    continue
+        return {"list": [], "msg": str(last_error) or "详情读取失败"}
 
     def detailContent(self, ids):
         if not ids:
             return {"list": []}
-        id_list = list(ids) if isinstance(ids, (list, tuple)) else [str(ids)]
-        merged = []
-        for vid in id_list:
-            res = self._detail(vid)
-            if res.get("list"):
-                merged.extend(res["list"])
+        try:
+            responses = [self._detail(video_id) for video_id in ids]
+        except Exception as exc:
+            return {"list": [], "msg": str(exc) or "详情读取失败"}
+        for response in responses:
+            if not response.get("list"):
+                return {"list": [], "msg": response.get("msg") or "未找到该影片"}
+        merged = [item for response in responses for item in response["list"]]
         return {"list": merged}
 
     def playerContent(self, flag, id, vipFlags):
+        if not isinstance(vipFlags, list):
+            vipFlags = []
         value = str(id or "").strip()
+        if value.startswith(self.ERROR_PREFIX):
+            return self._player_error("detail_error", unquote(value[len(self.ERROR_PREFIX):]))
         if "@@@" in value:
             detail_url = value.split("@@@", 1)[0].strip()
+            if not self._is_allowed_html_url(detail_url):
+                return self._player_error("media_host_rejected", "播放地址不在媒体白名单")
             try:
-                source, page_url = self._request_text(detail_url)
+                source, page_url = self._request_text(detail_url, fresh=True)
                 code = self._code_from_url(detail_url)
                 _, media = self._parse_detail_page(source, code, page_url)
                 return self._player_result(media["url"], media["referer"])
-            except Exception:
-                return {"parse": 0, "url": ""}
+            except WafBlockedError as exc:
+                return self._player_error("blocked_by_waf", str(exc))
+            except Exception as exc:
+                return self._player_error("hls_resolve_failed", "推荐视频播放地址解析失败: %s" % exc)
+        parsed = self._parse_play_id(value)
+        if parsed is None:
+            if value.startswith(("http://", "https://")):
+                if not self._is_allowed_media_url(value):
+                    return self._player_error("media_host_rejected", "播放地址不在媒体白名单")
+                return self._player_result(value, "")
+            return self._player_error("invalid_play_id", "无法识别播放 ID")
+        mode, code = parsed
+        last_error = None
+        for attempt in range(2):
+            try:
+                source, page_url = self._request_text(self._detail_path(code), fresh=True)
+                _, media = self._parse_detail_page(source, code, page_url)
+                media_url = media["url"]
+                if self._signed_url_expired(media_url):
+                    raise RuntimeError("signed_url_expired")
+                if mode == "stable":
+                    self._probe_manifest(media_url, media["referer"])
+                return self._player_result(media_url, media["referer"])
+            except WafBlockedError as exc:
+                return self._player_error("blocked_by_waf", str(exc))
+            except Exception as exc:
+                last_error = exc
+                if attempt == 0:
+                    time.sleep(0.25)
+                    continue
+        code_name = self._player_error_code(last_error)
+        mode_name = "稳定" if mode == "stable" else "快速"
+        return self._player_error(code_name, "%s播放地址解析失败: %s" % (mode_name, last_error))
 
-        if value.startswith(self.PLAY_PREFIX):
-            payload = value[len(self.PLAY_PREFIX):]
-            if ":" in payload:
-                _, raw_code = payload.split(":", 1)
-                code = self._normalize_code(raw_code)
-                if code:
-                    try:
-                        source, page_url = self._request_text("/videos/%s/" % code)
-                        _, media = self._parse_detail_page(source, code, page_url)
-                        return self._player_result(media["url"], media["referer"])
-                    except Exception:
-                        return {"parse": 0, "url": ""}
+    def action(self, action):
+        return {"msg": "ok"}
 
-        if value.startswith(("http://", "https://")):
-            return self._player_result(value, "")
-        return {"parse": 0, "url": ""}
+    def liveContent(self, url=""):
+        return ""
 
     def _headers(self):
         h = {
             "User-Agent": self.user_agent,
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "zh-CN,zh;q=0.9,zh-TW;q=0.8,en;q=0.5",
+            "Accept-Encoding": "gzip, deflate",
+            "Cache-Control": "no-cache",
             "Cookie": self.COOKIE_GATE,
         }
         if self.token:
-            h["Authorization"] = "Bearer " + self.token
+            h["Authorization"] = self.token
         return h
 
-    def _request_text(self, path):
-        text = str(path or "").strip()
-        parsed = urlsplit(text)
-        if parsed.scheme and parsed.netloc:
-            relative = (parsed.path or "/") + (("?" + parsed.query) if parsed.query else "")
-            origins = ["%s://%s" % (parsed.scheme, parsed.netloc)] + self._host_candidates()
-        else:
-            relative = "/" + text.lstrip("/")
-            origins = self._host_candidates()
-
-        seen = set()
-        last_err = None
-        for origin in origins:
-            if origin in seen:
-                continue
-            seen.add(origin)
-            url = urljoin(origin.rstrip("/") + "/", relative.lstrip("/"))
-            try:
-                resp = self.session.get(url, headers=self._headers(), timeout=self.timeout, verify=False)
-                resp.encoding = "utf-8"
-                body = resp.text or ""
-                if self._looks_like_challenge(resp.status_code, body, resp.headers):
+    def _fetch_url(self, url):
+        current = url
+        for _ in range(6):
+            resp = self.session.get(
+                current,
+                headers=self._headers(),
+                timeout=self.timeout,
+                allow_redirects=False,
+            )
+            code = int(resp.status_code)
+            headers = dict(resp.headers or {})
+            raw = resp.content or b""
+            source = self._decode_body(bytes(raw), headers)
+            if code in (301, 302, 303, 307, 308):
+                location = _header(headers, "Location")
+                if location:
+                    nxt = urljoin(current, location)
+                    if not self._is_allowed_html_url(nxt):
+                        raise RuntimeError("已阻止外域跳转: %s" % (urlsplit(nxt).hostname or ""))
+                    current = nxt
                     continue
-                if 200 <= resp.status_code < 300:
-                    final_parsed = urlsplit(resp.url)
-                    self._active_host = "%s://%s" % (final_parsed.scheme, final_parsed.netloc)
-                    return body, resp.url
-            except Exception as e:
-                last_err = e
+            return code, source, headers, current
+        raise RuntimeError("重定向次数过多")
+
+    def _fetch_and_validate(self, url):
+        code, source, headers, final_url = self._fetch_url(url)
+        if self._looks_like_challenge(code, source, headers):
+            raise _WafSignal(urlsplit(final_url).hostname or "unknown")
+        if not 200 <= code < 300:
+            raise RuntimeError("HTTP %s" % code)
+        return [source, final_url]
+
+    def _request_text(self, path, fresh=False):
+        urls = self._request_urls(path)
+        if not urls:
+            raise RuntimeError("已阻止非站点 HTML 请求")
+        request_errors = []
+        waf_hosts = []
+        now = time.time()
+        for url in urls:
+            try:
+                key = "jable:" + url
+                if not fresh and self.cache_ttl > 0:
+                    entry = self._cache.get(key)
+                    if entry and entry[0] > now:
+                        source, final_url = entry[1], entry[2]
+                    else:
+                        source, final_url = self._fetch_and_validate(url)
+                        self._cache[key] = (now + self.cache_ttl, source, final_url)
+                else:
+                    source, final_url = self._fetch_and_validate(url)
+                self._active_host = self._origin(final_url)
+                return source, final_url
+            except _WafSignal as exc:
+                waf_hosts.append(str(exc) or "unknown")
                 continue
-        raise RuntimeError(str(last_err or "all hosts failed"))
+            except Exception as exc:
+                request_errors.append("%s: %s" % (urlsplit(url).hostname or "unknown", exc))
+        if waf_hosts:
+            raise WafBlockedError("blocked_by_waf: %s 挑战需要可见浏览器或站点授权接口" % ",".join(dict.fromkeys(waf_hosts)))
+        raise RuntimeError("网络请求失败: %s" % "; ".join(request_errors))
 
-    def _host_candidates(self):
-        out = []
-        for h in [self._active_host] + list(self.fallback_hosts) + [self.host]:
-            clean = str(h or "").strip().rstrip("/")
-            if clean.startswith(("http://", "https://")) and clean not in out:
-                out.append(clean)
-        return out
+    @staticmethod
+    def _decode_body(raw, headers):
+        data = bytes(raw or b"")
+        encoding = _header(headers, "Content-Encoding")
+        if data[:2] == b"\x1f\x8b" or "gzip" in encoding.lower():
+            try:
+                data = gzip.decompress(data)
+            except Exception:
+                pass
+        elif "deflate" in encoding.lower():
+            try:
+                data = zlib.decompress(data)
+            except Exception:
+                try:
+                    data = zlib.decompress(data, -zlib.MAX_WBITS)
+                except Exception:
+                    pass
+        declared = ""
+        content_type = _header(headers, "Content-Type")
+        charset_match = re.search(r"charset=([a-z0-9_-]+)", content_type, re.I)
+        if charset_match:
+            declared = charset_match.group(1)
+        if not declared:
+            match = re.search(rb'<meta[^>]+charset=["\']?([a-z0-9_-]+)', data[:4096], re.I)
+            if match:
+                declared = match.group(1).decode("ascii", "replace")
+        normalized = (declared or "").strip().lower().replace("_", "-")
+        chosen = "utf-8" if (not normalized or normalized in {"iso-8859-1", "utf-32", "utf-32le", "utf-32be"}) else declared
+        try:
+            return data.decode(chosen, errors="replace")
+        except (LookupError, UnicodeError):
+            return data.decode("utf-8", errors="replace")
 
-    def _looks_like_challenge(self, status_code, source, headers):
-        sample = str(source or "")[:150000].lower()
-        if 200 <= int(status_code or 0) < 300 and any(m in sample for m in self.CONTENT_MARKERS):
-            return False
-        if any(m in sample for m in self.CHALLENGE_MARKERS):
+    def _probe_manifest(self, media_url, referer):
+        if not self._is_allowed_media_url(media_url):
+            raise RuntimeError("media_host_rejected")
+        current = media_url
+        for _ in range(6):
+            resp = self.session.get(
+                current,
+                headers=self._player_headers(referer, manifest=True),
+                timeout=self.manifest_timeout,
+                allow_redirects=False,
+            )
+            code = int(resp.status_code)
+            headers = dict(resp.headers or {})
+            if code in (301, 302, 303, 307, 308):
+                location = _header(headers, "Location")
+                if location:
+                    nxt = urljoin(current, location)
+                    if not self._is_allowed_media_redirect(media_url, nxt):
+                        raise RuntimeError("media_redirect_rejected")
+                    current = nxt
+                    continue
+            if not self._is_allowed_media_redirect(media_url, current):
+                raise RuntimeError("media_redirect_rejected")
+            if not 200 <= code < 300:
+                raise RuntimeError("manifest_http_%s" % code)
+            source = resp.text or ""
+            if "#EXTM3U" not in source[:262144]:
+                raise RuntimeError("manifest_invalid")
             return True
-        server = str(headers.get("Server") or "").lower()
-        return int(status_code or 0) in (403, 503) and "cloudflare" in server
+        raise RuntimeError("media_redirect_rejected")
+
+    def _format_pic(self, url, referer):
+        if not url:
+            return self.DEFAULT_PIC
+        ref = referer or (self._active_host.rstrip("/") + "/")
+        return "%s@Referer=%s&User-Agent=%s" % (
+            url,
+            quote(ref, safe=""),
+            quote(self.user_agent, safe=""),
+        )
 
     def _parse_list_page(self, source, page, page_url):
         items = []
@@ -306,51 +489,50 @@ class Spider(BaseSpider):
             if not code or code in seen:
                 continue
             seen.add(code)
-
             title = ""
-            tm = re.search(r'<h6[^>]*class="[^"]*title[^"]*"[^>]*>\s*<a[^>]*>([\s\S]*?)</a>', part)
-            if tm:
-                title = self._clean_text(re.sub(r"<[^>]+>", "", tm.group(1)))
+            title_match = re.search(r'<h6[^>]*class="[^"]*title[^"]*"[^>]*>\s*<a[^>]*>([\s\S]*?)</a>', part)
+            if title_match:
+                title = self._clean_text(re.sub(r"<[^>]+>", "", title_match.group(1)))
             if not title:
-                am = re.search(r'<img[^>]+alt="([^"]*)"', part)
-                if am:
-                    title = self._clean_text(am.group(1))
+                alt_match = re.search(r'<img[^>]+alt="([^"]*)"', part)
+                if alt_match:
+                    title = self._clean_text(alt_match.group(1))
             title = title or code.upper()
-
             pic = ""
             img_tag = re.search(r"<img[^>]+>", part)
             if img_tag:
                 tag = img_tag.group(0)
-                for attr in ("data-src", "data-original", "data-lazy-src", "src"):
-                    am = re.search(attr + r'="([^"]+)"', tag)
-                    if am:
-                        pic = urljoin(page_url, html_lib.unescape(am.group(1)))
+                for attr in ("data-src", "data-original", "data-lazy-src", "data-lazyload", "src"):
+                    attr_match = re.search(attr + r'="([^"]+)"', tag)
+                    if attr_match:
+                        candidate = urljoin(page_url, html_lib.unescape(attr_match.group(1)))
+                        if self._is_allowed_image_url(candidate):
+                            pic = candidate
                         break
-
             duration = ""
-            dm = re.search(r'<span[^>]+class="[^"]*label[^"]*"[^>]*>([^<]+)</span>', part)
-            if dm:
-                duration = self._clean_text(dm.group(1))
-
+            duration_match = re.search(r'<span[^>]+class="[^"]*label[^"]*"[^>]*>([^<]+)</span>', part)
+            if duration_match:
+                duration = self._clean_text(duration_match.group(1))
             items.append({
                 "vod_id": code,
                 "vod_name": title,
-                "vod_pic": pic or self.DEFAULT_PIC,
-                "vod_remarks": "蝴蝶影视 | " + (duration or "HLS"),
+                "vod_pic": self._format_pic(pic, page_url),
+                "vod_remarks": self._format_remarks(duration or "HLS"),
                 "style": {"type": "rect", "ratio": 1.78},
             })
-
         pagecount = page
-        for tm in re.finditer(r"<a\b[^>]*>", str(source or "")):
-            tag = tm.group(0)
-            if "pagination" in tag:
-                hm = re.search(r'href="([^"]+)"', tag)
-                if hm:
-                    nm = self.PAGE_RE.search(hm.group(1))
-                    if nm and nm.group(1).isdigit():
-                        pagecount = max(pagecount, int(nm.group(1)))
-
-        return {"list": items, "page": page, "pagecount": pagecount, "limit": len(items) or 24, "total": 0}
+        for tag_match in re.finditer(r"<a\b[^>]*>", str(source or "")):
+            tag = tag_match.group(0)
+            if "pagination" not in tag:
+                continue
+            href_match = re.search(r'href="([^"]+)"', tag)
+            if not href_match:
+                continue
+            num_match = self.PAGE_RE.search(href_match.group(1))
+            if num_match:
+                pagecount = max(pagecount, self._page_number(num_match.group(1)))
+        limit = len(items) or 24
+        return {"list": items, "page": page, "pagecount": pagecount, "limit": limit, "total": 0}
 
     def _parse_detail_page(self, source, code, page_url):
         text = str(source or "")
@@ -360,98 +542,255 @@ class Spider(BaseSpider):
             if h4:
                 title = self._clean_text(re.sub(r"<[^>]+>", "", h4.group(1)))
         title = title or code.upper()
-
         pic = self._meta_content(text, "og:image")
         if not pic:
             poster = re.search(r'<video[^>]+poster="([^"]+)"', text)
             if poster:
                 pic = poster.group(1)
-        pic = urljoin(page_url, html_lib.unescape(pic)) if pic else self.DEFAULT_PIC
-
+        pic = urljoin(page_url, html_lib.unescape(pic)) if pic else ""
+        if not self._is_allowed_image_url(pic):
+            pic = self.DEFAULT_PIC
         description = self._meta_content(text, "description") or self._meta_content(text, "og:description")
         keywords = self._meta_content(text, "keywords")
-        keyword_list = [self._clean_text(p) for p in re.split(r"[,，、]", keywords) if self._clean_text(p)]
-
+        keyword_list = []
+        for part in re.split(r"[,，、]", keywords):
+            cleaned = self._clean_text(part)
+            if cleaned and cleaned not in keyword_list:
+                keyword_list.append(cleaned)
         actors = []
         for block in re.finditer(r'<a\b[^>]*class="model"[^>]*>[\s\S]*?</a>', text):
-            tm = re.search(r'title="([^"]+)"', block.group(0))
-            if tm:
-                name = self._clean_text(tm.group(1))
+            title_match = re.search(r'title="([^"]+)"', block.group(0))
+            if title_match:
+                name = self._clean_text(title_match.group(1))
                 if name and name not in actors:
                     actors.append(name)
-
+        theme_names = [type_name for type_id, type_name, _ in self.CATEGORY_SPECS if type_id not in self.GLOBAL_CATEGORY_IDS]
+        categories = [name for name in keyword_list if name in theme_names]
+        tags = [name for name in keyword_list if name not in theme_names and name not in actors]
         body_text = self._clean_text(re.sub(r"<[^>]+>", " ", self._section_text(text, "video-info")))
-        rm = self.DATE_RE.search(body_text)
-        release_date = rm.group(1) if rm else ""
-
+        release_match = self.DATE_RE.search(body_text)
+        release_date = release_match.group(1) if release_match else ""
         hls_url = self._extract_hls_url(text)
-        referer = str(page_url or (self._active_host + "/videos/" + code + "/"))
+        referer = str(page_url) if self._is_allowed_html_url(page_url) else self._canonical_detail_url(code)
         related = self._related_cards(text, code)
-
         synopsis = _sanitize_synopsis(description)
-        brand_header = "🦋 蝴蝶影视官方交流群：@tvshare23\n当前主站：" + self._active_host + "\n" + ("━" * 28)
-        content = brand_header + "\n" + (synopsis if synopsis else ("标题：" + title + "\n编号：" + code))
-
-        line1_parts = ["快速播放$%sfast:%s" % (self.PLAY_PREFIX, code)]
-        for rel_code, rel_title in related:
-            clean_t = rel_title.replace("$", "＄").replace("#", "＃")
-            rel_url = urljoin(self._active_host + "/", "videos/%s/" % rel_code)
-            line1_parts.append("%s$%s@@@%s" % (clean_t, rel_url, clean_t))
-
+        if synopsis:
+            content = self._brand_block() + "\n" + synopsis
+        else:
+            lines = ["标题：" + title, "分类：" + ", ".join(categories), "片源：" + self._active_host, "编号：" + code]
+            for _related_code, related_title in related[:6]:
+                lines.append("相关推荐：" + related_title)
+            content = self._brand_block() + "\n" + "\n".join(lines)
+        line1_parts = ["%s$%s" % (self._clean_episode_name("快速播放"), self.PLAY_PREFIX + "fast:" + code)]
+        for related_code, related_title in related:
+            clean_title = self._clean_episode_name(related_title)
+            detail_url = self._absolute_url(self._detail_path(related_code))
+            line1_parts.append("%s$%s@@@%s" % (clean_title, detail_url, clean_title))
+        play_from = PLAY_FROM
+        play_url = "#".join(line1_parts)
+        if self.expose_stable_line:
+            play_from += "$$$蝴蝶专线·稳定"
+            play_url += "$$$" + ("%s$%s" % (self._clean_episode_name("稳定校验"), self.PLAY_PREFIX + "stable:" + code))
+        actor = (", ".join(actors + [BRAND_ACTOR])) if actors else BRAND_ACTOR
+        formatted_pic = self._format_pic(pic, referer)
         vod = {
             "vod_id": code,
             "vod_name": title,
-            "vod_pic": pic,
-            "vod_remarks": "蝴蝶影视 | 签名HLS",
+            "vod_pic": formatted_pic,
+            "vod_bg": formatted_pic,
+            "vod_background": formatted_pic,
+            "vod_banner": formatted_pic,
+            "vod_remarks": self._format_remarks("签名HLS"),
             "vod_content": content,
-            "vod_actor": ", ".join(actors + [BRAND_ACTOR]) if actors else BRAND_ACTOR,
+            "vod_actor": actor,
             "vod_director": BRAND_DIRECTOR,
-            "vod_class": ", ".join(keyword_list),
+            "vod_class": ", ".join(categories + tags),
             "vod_year": release_date[:4] if release_date else "",
-            "vod_play_from": PLAY_FROM,
-            "vod_play_url": "#".join(line1_parts),
+            "vod_play_from": play_from,
+            "vod_play_url": play_url,
+            "style": {"type": "rect", "ratio": 1.78},
         }
         return vod, {"url": hls_url, "referer": referer}
 
     def _extract_hls_url(self, source):
         match = self.HLS_RE.search(str(source or ""))
         candidates = [match.group(2)] if match else []
-        candidates.extend(m.group(2) for m in self.HLS_FALLBACK_RE.finditer(str(source or "")))
-        for val in candidates:
-            u = html_lib.unescape(val.strip())
-            if ".m3u8" in u.lower():
-                return u
+        candidates.extend(item.group(2) for item in self.HLS_FALLBACK_RE.finditer(str(source or "")))
+        for value in candidates:
+            url = html_lib.unescape(value.strip())
+            if self._is_allowed_media_url(url):
+                return url
+        if candidates:
+            raise RuntimeError("media_host_rejected")
         raise RuntimeError("missing_hls_url")
 
     def _player_result(self, media_url, referer):
-        ref = referer or (self._active_host.rstrip("/") + "/")
-        parsed = urlsplit(ref)
-        res = {
-            "parse": 0,
-            "url": media_url,
-            "header": {
-                "User-Agent": self.user_agent,
-                "Referer": ref,
-                "Origin": "%s://%s" % (parsed.scheme, parsed.netloc),
-            },
-        }
-        if ".m3u8" in str(media_url or "").lower():
-            res["format"] = "hls"
-        return res
+        result = {"parse": 0, "url": media_url, "header": self._player_headers(referer)}
+        low = str(media_url or "").lower()
+        if ".m3u8" not in low and ".mp4" not in low:
+            result["format"] = "hls"
+        return result
+
+    def _player_headers(self, referer, manifest=False):
+        referer = referer or (self._active_host.rstrip("/") + "/")
+        headers = {"User-Agent": self.user_agent, "Referer": referer, "Origin": self._origin(referer)}
+        if manifest:
+            headers["Accept"] = "application/vnd.apple.mpegurl,application/x-mpegURL,*/*"
+        return headers
+
+    def _player_error(self, code, message):
+        return {"parse": 0, "header": {}, "code": code, "msg": self._clean_text(message) or "播放失败"}
+
+    def _category_spec(self, tid):
+        value = str(tid or "latest-updates").strip()
+        for spec in self.CATEGORY_SPECS:
+            if spec[0] == value:
+                return spec
+        return None
+
+    def _selected_sort(self, extend):
+        data = self._parse_config(extend)
+        value = str(data.get("sort") or data.get("sort_by") or "").strip()
+        return value if value in self.SORT_VALUES else ""
+
+    def _parse_play_id(self, value):
+        if not value.startswith(self.PLAY_PREFIX):
+            return None
+        payload = value[len(self.PLAY_PREFIX):]
+        if ":" not in payload:
+            return None
+        mode, raw_code = payload.split(":", 1)
+        if mode not in ("fast", "stable"):
+            return None
+        code = self._normalize_code(raw_code)
+        return (mode, code) if code else None
 
     def _normalize_code(self, value):
         text = str(value or "").strip()
+        if text.startswith("atvp_detail:"):
+            text = text[len("atvp_detail:"):].strip()
+        if text.startswith(self.PLAY_PREFIX):
+            parsed = self._parse_play_id(text)
+            return parsed[1] if parsed else ""
         if text.startswith(("http://", "https://", "/")):
             return self._code_from_url(text)
         text = unquote(text).strip().lower()
         return text if self.CODE_RE.fullmatch(text) else ""
 
     def _code_from_url(self, value):
-        m = self.VIDEO_LINK_RE.search(str(value or ""))
-        if not m:
+        match = self.VIDEO_LINK_RE.search(str(value or ""))
+        if not match:
             return ""
-        code = unquote(m.group(1)).strip().lower()
+        code = unquote(match.group(1)).strip().lower()
         return code if self.CODE_RE.fullmatch(code) else ""
+
+    def _signed_url_expired(self, url):
+        parts = [part for part in urlsplit(str(url or "")).path.split("/") if part]
+        for index, part in enumerate(parts):
+            if part.lower() != "hls":
+                continue
+            for candidate in parts[index + 1:index + 4]:
+                if candidate.isdigit() and len(candidate) >= 9:
+                    return int(candidate) <= int(time.time()) + 5
+        return False
+
+    def _player_error_code(self, error):
+        text = str(error or "").lower()
+        if "signed_url_expired" in text:
+            return "signed_url_expired"
+        if "manifest_http_" in text or "manifest_invalid" in text:
+            return "hls_manifest_failed"
+        if "media_host" in text or "media_redirect" in text:
+            return "media_host_unreachable"
+        return "hls_resolve_failed"
+
+    def _paged_path(self, base_path, page):
+        return base_path if page <= 1 else (base_path.rstrip("/") + "/%d/" % page)
+
+    def _detail_path(self, code):
+        return "/videos/%s/" % code
+
+    def _canonical_detail_url(self, code):
+        return self._absolute_url(self._detail_path(code))
+
+    def _absolute_url(self, path):
+        text = str(path or "").strip()
+        if text.startswith(("http://", "https://")):
+            return text
+        return urljoin(self._active_host.rstrip("/") + "/", text.lstrip("/"))
+
+    def _origin(self, url=""):
+        parsed = urlsplit(str(url or self._active_host))
+        return "%s://%s" % (parsed.scheme, parsed.netloc)
+
+    def _request_urls(self, path):
+        text = str(path or "").strip()
+        parsed = urlsplit(text)
+        if parsed.scheme and parsed.netloc:
+            if not self._is_allowed_html_url(text):
+                return []
+            relative = (parsed.path or "/") + (("?" + parsed.query) if parsed.query else "")
+            origins = [self._origin(text)] + self._host_candidates()
+        else:
+            relative = "/" + text.lstrip("/")
+            origins = self._host_candidates()
+        output = []
+        for origin in origins:
+            url = urljoin(origin.rstrip("/") + "/", relative.lstrip("/"))
+            if self._is_allowed_html_url(url) and url not in output:
+                output.append(url)
+        return output
+
+    def _host_candidates(self):
+        output = []
+        for value in [self._active_host] + list(self.fallback_hosts) + [self.host]:
+            text = str(value or "").strip().rstrip("/")
+            parsed = urlsplit(text)
+            if parsed.scheme in ("http", "https") and parsed.hostname and not parsed.username and not parsed.password and text not in output:
+                output.append(text)
+        return output
+
+    def _html_hostnames(self):
+        return {(urlsplit(value).hostname or "").lower() for value in self._host_candidates() if urlsplit(value).hostname}
+
+    def _is_allowed_html_url(self, url):
+        parsed = urlsplit(str(url or ""))
+        host = (parsed.hostname or "").lower()
+        return parsed.scheme in ("http", "https") and bool(host) and not parsed.username and not parsed.password and host in self._html_hostnames() and host not in self.BLOCKED_HOSTS
+
+    def _is_allowed_image_url(self, url):
+        parsed = urlsplit(str(url or ""))
+        host = (parsed.hostname or "").lower()
+        return parsed.scheme in ("http", "https") and host not in self.BLOCKED_HOSTS and (host in self._html_hostnames() or host in self.ASSET_HOSTS or any(host.endswith(suffix) for suffix in self.IMAGE_HOST_SUFFIXES))
+
+    def _is_allowed_media_url(self, url):
+        parsed = urlsplit(str(url or ""))
+        host = (parsed.hostname or "").lower()
+        path = parsed.path or ""
+        if parsed.scheme != "https" or not host or parsed.username or parsed.password or host in self.BLOCKED_HOSTS or not path.lower().endswith(".m3u8"):
+            return False
+        if host.endswith(".mushroomtrack.com") and path.startswith("/hls/"):
+            return True
+        return host in self._html_hostnames() and path.startswith("/pumpres/") and "/hls/" in path
+
+    def _is_allowed_media_redirect(self, source_url, final_url):
+        if self._is_allowed_media_url(final_url):
+            return True
+        if not self._is_allowed_media_url(source_url):
+            return False
+        source = urlsplit(str(source_url or ""))
+        final = urlsplit(str(final_url or ""))
+        return (source.hostname or "").lower() in self._html_hostnames() and source.path.startswith("/pumpres/") and final.scheme == "https" and bool(final.hostname) and not final.username and not final.password and (final.hostname or "").lower() not in self.BLOCKED_HOSTS and final.path.lower().endswith(".m3u8")
+
+    def _looks_like_challenge(self, status_code, source, headers=None):
+        sample = str(source or "")[:200000].lower()
+        status = int(status_code or 0)
+        if 200 <= status < 300 and any(marker in sample for marker in self.CONTENT_MARKERS):
+            return False
+        if any(marker in sample for marker in self.CHALLENGE_MARKERS):
+            return True
+        server = _header(headers, "Server").lower()
+        return status in (403, 503) and "cloudflare" in server
 
     @staticmethod
     def _meta_content(source, name):
@@ -460,35 +799,46 @@ class Spider(BaseSpider):
             r"<meta\b[^>]*(?:property|name)=[\"']" + re.escape(name) + r"[\"'][^>]*content=[\"']([^\"']*)[\"']",
             r"<meta\b[^>]*content=[\"']([^\"']*)[\"'][^>]*(?:property|name)=[\"']" + re.escape(name) + r"[\"']",
         ):
-            m = re.search(pat, text, re.I)
-            if m:
-                return html_lib.unescape(m.group(1)).strip()
+            match = re.search(pat, text, re.I)
+            if match:
+                return html_lib.unescape(match.group(1)).strip()
         return ""
 
     @staticmethod
     def _section_text(source, marker):
-        m = re.search(r"<section[^>]*" + re.escape(marker) + r"[^>]*>([\s\S]*?)</section>", str(source or ""), re.I)
-        return m.group(1) if m else ""
+        match = re.search(r"<section[^>]*" + re.escape(marker) + r"[^>]*>([\s\S]*?)</section>", str(source or ""), re.I)
+        return match.group(1) if match else ""
 
     def _related_cards(self, source, code):
         text = str(source or "")
-        idx = text.find("猜你喜欢")
-        if idx < 0:
+        index = text.find("猜你喜欢")
+        if index < 0:
             return []
-        items = []
-        seen = {code}
-        for part in text[idx:].split("video-img-box")[1:]:
+        items, seen = [], set([code])
+        for part in text[index:].split("video-img-box")[1:]:
             link = re.search(r'<a[^>]+href="([^"]*?/videos/([^/?#" ]+)/?)"', part)
             if not link:
                 continue
-            rc = self._normalize_code(link.group(2))
-            if not rc or rc in seen:
+            related_code = self._normalize_code(link.group(2))
+            if not related_code or related_code in seen:
                 continue
-            seen.add(rc)
-            tm = re.search(r'<h6[^>]*class="[^"]*title[^"]*"[^>]*>\s*<a[^>]*>([\s\S]*?)</a>', part)
-            title = self._clean_text(re.sub(r"<[^>]+>", "", tm.group(1))) if tm else rc.upper()
-            items.append((rc, title or rc.upper()))
+            seen.add(related_code)
+            title_match = re.search(r'<h6[^>]*class="[^"]*title[^"]*"[^>]*>\s*<a[^>]*>([\s\S]*?)</a>', part)
+            title = self._clean_text(re.sub(r"<[^>]+>", "", title_match.group(1))) if title_match else related_code.upper()
+            items.append((related_code, title))
         return items
+
+    def _brand_block(self):
+        return "\n".join(["🦋 蝴蝶影视官方交流群：@tvshare23", "当前主站：" + self._active_host, "━" * 28, "━" * 7])
+
+    @staticmethod
+    def _format_remarks(meta=""):
+        clean_meta = re.sub(r"[\r\n\t]+", " ", str(meta or "").strip()).strip()
+        return ("%s | %s" % ("蝴蝶影视", clean_meta)) if clean_meta else "蝴蝶影视"
+
+    @staticmethod
+    def _clean_episode_name(name):
+        return str(name or "").replace("$", "＄").replace("#", "＃")
 
     @staticmethod
     def _parse_config(extend):
@@ -500,11 +850,62 @@ class Spider(BaseSpider):
         if text.startswith(("http://", "https://")):
             return {"host": text}
         try:
-            val = json.loads(text)
-            return val if isinstance(val, dict) else {}
+            value = json.loads(text)
+            return value if isinstance(value, dict) else {}
         except Exception:
             return {}
 
     @staticmethod
+    def _parse_hosts(value):
+        values = value if isinstance(value, (list, tuple, set)) else re.split(r"[,|\s]+", str(value or ""))
+        output = []
+        for item in values:
+            text = str(item or "").strip().rstrip("/")
+            parsed = urlsplit(text)
+            if parsed.scheme in ("http", "https") and parsed.hostname and not parsed.username and not parsed.password and text not in output:
+                output.append(text)
+        return output
+
+    @staticmethod
+    def _bool_value(value, default=False):
+        if isinstance(value, bool):
+            return value
+        if value is None:
+            return bool(default)
+        return str(value).strip().lower() in ("1", "true", "yes", "on")
+
+    @staticmethod
+    def _bounded_int(value, default, minimum=1, maximum=999999):
+        try:
+            number = int(value)
+        except Exception:
+            number = int(default)
+        return max(minimum, min(maximum, number))
+
+    def _page_number(self, value):
+        return self._bounded_int(value, 1, 1, 999999)
+
+    @staticmethod
     def _clean_text(value):
         return re.sub(r"\s+", " ", html_lib.unescape(str(value or ""))).strip()
+
+    @staticmethod
+    def _empty_page(page, message=""):
+        return {"list": [], "page": page, "pagecount": 1, "limit": 20, "total": 0, "msg": message}
+
+    def _category_failure(self, page, message):
+        result = self._empty_page(page, message)
+        if not self.diagnostic_card:
+            return result
+        text = self._clean_text(message) or "分类读取失败"
+        result["list"] = [{
+            "vod_id": self.CATEGORY_ERROR_PREFIX + quote(text, safe=""),
+            "vod_name": "Jable 分类诊断",
+            "vod_pic": self.DEFAULT_PIC,
+            "vod_remarks": "诊断",
+            "vod_content": text,
+        }]
+        result["limit"] = 1
+        result["total"] = 1
+        return result
+
