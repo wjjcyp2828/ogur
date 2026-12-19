@@ -288,6 +288,153 @@
       "token": ""
     }
   },
+  
+   {
+    "key": "蝴蝶_可可追剧",
+    "name": "🦋[影視]可可追剧",
+    "type": 3,
+    "api": "./btpy/可可追剧.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+  {
+    "key": "蝴蝶_农民影视",
+    "name": "🦋[影視]农民影视",
+    "type": 3,
+    "api": "./btpy/农民影视.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+  {
+    "key": "蝴蝶_饭搭子影视",
+    "name": "🦋[影視]饭搭子影视",
+    "type": 3,
+    "api": "./btpy/饭搭子影视.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+  
+  
+
+  {
+    "key": "蝴蝶_奈飞工厂",
+    "name": "🦋[影視]奈飞工厂",
+    "type": 3,
+    "api": "./btpy/奈飞工厂.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+  {
+    "key": "蝴蝶_绅士影视",
+    "name": "🦋[影視]绅士影视",
+    "type": 3,
+    "api": "./btpy/绅士影视.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+  {
+    "key": "蝴蝶_阿福影视",
+    "name": "🦋[影視]阿福影视",
+    "type": 3,
+    "api": "./btpy/阿福影视.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+  {
+    "key": "蝴蝶_咸鱼影视",
+    "name": "🦋[影視]咸鱼影视",
+    "type": 3,
+    "api": "./btpy/咸鱼影视.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+  {
+    "key": "蝴蝶_魔法影视",
+    "name": "🦋[影視]魔法影视",
+    "type": 3,
+    "api": "./btpy/魔法影视.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+  
+    {
+    "key": "蝴蝶_奈飞工厂",
+    "name": "🦋[影視]奈飞工厂",
+    "type": 3,
+    "api": "./btpy/奈飞工厂.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+  {
+    "key": "蝴蝶_YouTube",
+    "name": "🦋[影視]YouTube",
+    "type": 3,
+    "api": "./btpy/YouTube.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
+
+
 
 
 
