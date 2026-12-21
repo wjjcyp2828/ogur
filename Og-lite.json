@@ -6,20 +6,7 @@
     "sites": 
    [
    
-     {
-    "key": "蝴蝶_YouTube",
-    "name": "🦋[影視]YouTube",
-    "type": 3,
-    "api": "./btpy/YouTube.py",
-    "searchable": 1,
-    "quickSearch": 1,
-    "filterable": 1,
-    "changeable": 1,
-    "ext": {
-      "host": "",
-      "token": ""
-    }
-  },
+
    
    
     {
@@ -44,6 +31,20 @@
             "searchable": 0
         },
         
+             {
+    "key": "蝴蝶_YouTube",
+    "name": "🦋[影視]YouTube",
+    "type": 3,
+    "api": "./btpy/YouTube.py",
+    "searchable": 1,
+    "quickSearch": 1,
+    "filterable": 1,
+    "changeable": 1,
+    "ext": {
+      "host": "",
+      "token": ""
+    }
+  },
 
         
                    {
@@ -1248,7 +1249,7 @@
            {
             "name": "🚍公益群",
             "type": 0,
-            "url": "https://caonima.898757.xyz/sub/tQBENyz6nyAt/playlist.m3u",
+            "url": "https://caonima.898757.xyz/sub/tQBENyz6nyAt/playlist.m3u?profile=aptv",
              "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
             "logo": "https://epg.112114.xyz/logo/{name}.png",
             "playerType": 2,
