@@ -1158,8 +1158,338 @@
   },
   
 
+{
+  "key": "蝴蝶_烧火电影",
+  "name": "🦋[影視]烧火电影",
+  "type": 3,
+  "api": "./btpy/烧火电影.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_CN影院",
+  "name": "🦋[影視]CN影院",
+  "type": 3,
+  "api": "./btpy/CN影院.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_西瓜影视",
+  "name": "🦋[影視]西瓜影视",
+  "type": 3,
+  "api": "./btpy/西瓜影视.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
 
 
+{
+  "key": "蝴蝶_好片严选",
+  "name": "🦋[影視]好片严选",
+  "type": 3,
+  "api": "./btpy/好片严选.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "https://haopianwang.com",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_电影人生",
+  "name": "🦋[影視]电影人生",
+  "type": 3,
+  "api": "./btpy/电影人生.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "https://dyrsvip.net",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_官方聚合",
+  "name": "🦋[影視]官方聚合",
+  "type": 3,
+  "api": "./btpy/官方聚合.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "https://aibox.eu.org",
+    "token": ""
+  }
+},
+
+{
+  "key": "蝴蝶_茶杯狐",
+  "name": "🦋[影視]茶杯狐",
+  "type": 3,
+  "api": "./btpy/茶杯狐.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "changeable": 1,
+  "ext": {
+    "host": "https://pcupfox.com",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_咕噜APP",
+  "name": "🦋[影視]咕噜APP",
+  "type": 3,
+  "api": "./btpy/咕噜APP.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "changeable": 1,
+  "ext": {
+    "host": "http://103.45.132.22:19987/app/bn/v2",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_爱站动漫",
+  "name": "🦋[动漫]爱站动漫",
+  "type": 3,
+  "api": "./btpy/爱站动漫.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "changeable": 1,
+  "ext": {
+    "host": "https://bg.girigirilove.com",
+    "token": ""
+  }
+},
+
+
+{
+  "key": "蝴蝶_荐片",
+  "name": "🦋[影視]荐片",
+  "type": 3,
+  "api": "./btpy/荐片.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "changeable": 1,
+  "ext": {
+    "host": "https://api.ztcgi.com",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_吥哩吥哩",
+  "name": "🦋[动漫]吥哩吥哩",
+  "type": 3,
+  "api": "./btpy/吥哩吥哩.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "changeable": 1,
+  "ext": {
+    "host": "https://www.blbl.tv",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_看看鸭",
+  "name": "🦋[影視]看看鸭",
+  "type": 3,
+  "api": "./btpy/看看鸭.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "changeable": 1,
+  "ext": {
+    "host": "https://www.kankanya.me",
+    "token": ""
+  }
+},
+
+  {
+  "key": "蝴蝶_瓜子影视",
+  "name": "🦋[影視]瓜子影视",
+  "type": 3,
+  "api": "./btpy/瓜子影视.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_橘汁APP",
+  "name": "🦋[影視]橘汁APP",
+  "type": 3,
+  "api": "./btpy/橘汁APP.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "changeable": 1,
+  "ext": {
+    "host": "http://202.189.6.51:18004",
+    "token": ""
+  }
+},
+
+{
+  "key": "蝴蝶_茶杯虎",
+  "name": "🦋[影視]茶杯虎",
+  "type": 3,
+  "api": "./btpy/茶杯虎.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+
+  {
+  "key": "蝴蝶_iKanPP",
+  "name": "🦋[影視]iKanPP",
+  "type": 3,
+  "api": "./btpy/iKanPP.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_hqread影视",
+  "name": "🦋[影視]hqread影视",
+  "type": 3,
+  "api": "./btpy/hqread影视.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_抖音短剧",
+  "name": "🦋[短剧]抖音短剧",
+  "type": 3,
+  "api": "./btpy/抖音短剧.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+
+
+{
+  "key": "蝴蝶_河马剧场",
+  "name": "🦋[短剧]河马剧场",
+  "type": 3,
+  "api": "./btpy/河马剧场.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_百度短剧",
+  "name": "🦋[短剧]百度短剧",
+  "type": 3,
+  "api": "./btpy/百度短剧.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "changeable": 1,
+  "ext": {
+    "host": "https://sv.baidu.com"
+  }
+},
+{
+  "key": "蝴蝶_好看短剧",
+  "name": "🦋[短剧]好看短剧",
+  "type": 3,
+  "api": "./btpy/好看短剧.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+
+{
+  "key": "蝴蝶_喜番短剧",
+  "name": "🦋[短劇]喜番短剧",
+  "type": 3,
+  "api": "./btpy/喜番短剧.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_围观短剧",
+  "name": "🦋[短劇]围观短剧",
+  "type": 3,
+  "api": "./btpy/围观短剧.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+{
+  "key": "蝴蝶_西饭短剧",
+  "name": "🦋[短劇]西饭短剧",
+  "type": 3,
+  "api": "./btpy/西饭短剧.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": {
+    "host": "",
+    "token": ""
+  }
+},
+
+  
   
       {
       "key": "本地包",
