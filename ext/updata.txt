@@ -35,13 +35,13 @@
         "name": "To🏖 louis",
         "list": [
             {
-                "name": "蝴蝶tv不完整版",
-                "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/蝴蝶影視tv版.apk",
+                "name": "影視+for tv",
+                "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/OK影视+_TV_v7a1220.apk",
                 "icon": "https://mpimg.cn/view.php/b1f2e8f59149aaf1c26d388e3ff6ac27.png",
-                "version": "516v7tv"
+                "version": "560v7tv"
             },
             {
-                "name": "舊檔救援ok516",
+                "name": "舊檔救援ok516tv",
                 "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/OkMvTv_v7a516.apk",
                 "icon": "https://mpimg.cn/view.php/b1f2e8f59149aaf1c26d388e3ff6ac27.png",
                 "version": "oktv516v7"
@@ -52,16 +52,16 @@
     "name": "To🪂gigi",
     "list": [
       {
-        "name": "蝴蝶mobi不完整版",
-        "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/蝴蝶影視v8mobi.apk",
+        "name": "影視+手機版v8",
+        "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/OK影视+m-v8.apk",
         "icon": "https://mpimg.cn/view.php/af6bfe59c908b07e8d7e5d14398286f0.png",
-        "version": "516v8m"
+        "version": "560v8m"
       },
       {
-        "name": "失效",
-        "url": "",
+        "name": "ok516手機v8",
+        "url": "https://pub-8955c3f9dc654ffea9514e419395edf5.r2.dev/OkMvMobi_v8a516.apk",
         "icon": "https://mpimg.cn/view.php/af6bfe59c908b07e8d7e5d14398286f0.png",
-        "version": ""
+        "version": "ok516v8m"
       }
     ]
   },
