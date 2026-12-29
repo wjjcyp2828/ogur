@@ -811,27 +811,7 @@
             "logo": "https://epg.112114.xyz/logo/{name}.png",
             "playerType": 2,
             "timeout": 10
-        },
-        
-                  {
-            "name": "華視界1",
-            "type": 0,
-            "url": "https://tvbox.catvod.com/hsj1/huashijie-line1.m3u?exp=1828776482&sig=c096ad8e9f330cf8566ce84e5d51554ab3265a50ff17c3203e66208c81673dda",
-             "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-            "logo": "https://epg.112114.xyz/logo/{name}.png",
-            "playerType": 2,
-            "timeout": 10
-        }, 
-
-                  {
-            "name": "華視界2",
-            "type": 0,
-            "url": "https://tvbox.catvod.com/hsj2/huashijie-line2.m3u?exp=1828776496&sig=bec917023205b7397e03da552f6b006ed063b7634def2b6a3569d9e899180c96",
-             "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-            "logo": "https://epg.112114.xyz/logo/{name}.png",
-            "playerType": 2,
-            "timeout": 10
-        }, 
+        },        
 
                   {
             "name": "超級直播",
